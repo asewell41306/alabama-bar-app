@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#7b1e26" />
+  <title>Alabama Bar Prep</title>
+  <style>
+    :root {
+      --crimson: #7b1e26;
+      --crimson-dark: #5a1319;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 80px;
+    }
+    header {
+      background: var(--crimson);
+      color: #fff;
+      padding: 18px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    header h1 { margin: 0; font-size: 19px; letter-spacing: 0.2px; }
+    header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
+    .container { max-width: 540px; margin: 0 auto; padding: 14px; }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: #fdf2f2;
+      color: var(--crimson);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .question-text {
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    .rule-box {
+      background: #f9fafb;
+      border-left: 4px solid var(--crimson);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-top: 12px;
+      display: none;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-secondary { background: #e5e7eb; color: var(--text); }
+    .btn-row { display: flex; gap: 10px; margin-top: 10px; }
+    .btn-row .btn { margin-top: 0; }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-top: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 15px;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .option-btn.correct { background: var(--green-bg); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .option-btn.wrong { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .slider-group { margin-bottom: 16px; }
+    .slider-group label { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--crimson); }
+    .score-banner {
+      text-align: center;
+      padding: 16px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+    }
+    .score-num { font-size: 36px; font-weight: 800; color: var(--crimson); }
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 20;
+    }
+    nav button {
+      background: none;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    nav button.active { color: var(--crimson); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Alabama Bar Prep (UBE)</h1>
+  <p id="header-stats">Target Score: 260 • Progress saved on device</p>
+</header>
+
+<div class="container">
+  <div class="filter-bar" id="subject-bar">
+    <select id="subject-select" onchange="changeSubject()">
+      <option value="ALL">All 8 Alabama Subjects</option>
+      <option value="Civil Procedure">Civil Procedure</option>
+      <option value="Constitutional Law">Constitutional Law</option>
+      <option value="Contracts">Contracts</option>
+      <option value="Criminal Law">Criminal Law & Procedure</option>
+      <option value="Evidence">Evidence</option>
+      <option value="Real Property">Real Property</option>
+      <option value="Torts">Torts</option>
+      <option value="Business Associations">Business Associations (MEE)</option>
+    </select>
+  </div>
+
+  <!-- FLASHCARDS TAB -->
+  <div id="tab-cards">
+    <div class="card">
+      <div class="stats-row">
+        <span id="card-counter">Card 1 of 1</span>
+        <span id="mastered-count">Mastered: 0</span>
+      </div>
+      <div class="badge" id="card-subject">Subject</div>
+      <div class="question-text" id="card-front">Loading...</div>
+      <div class="rule-box" id="card-back"></div>
+      <button class="btn btn-secondary" onclick="toggleRule()">Flip Rule</button>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="markMastered()">Mark Mastered</button>
+        <button class="btn btn-primary" onclick="nextCard()">Next Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ TAB -->
+  <div id="tab-quiz" class="hidden">
+    <div class="card">
+      <div class="stats-row">
+        <span id="quiz-counter">Question 1 of 1</span>
+        <span id="quiz-score">Accuracy: 0%</span>
+      </div>
+      <div class="badge" id="quiz-subject">Subject</div>
+      <div class="question-text" id="quiz-question">Loading...</div>
+      <div id="quiz-options"></div>
+      <div class="rule-box" id="quiz-explanation"></div>
+      <button class="btn btn-primary hidden" id="quiz-next-btn" onclick="nextQuiz()">Next Question</button>
+    </div>
+  </div>
+
+  <!-- SCORE CALCULATOR TAB -->
+  <div id="tab-score" class="hidden">
+    <div class="card">
+      <div class="badge">Alabama UBE Weighting</div>
+      <div class="question-text">260 Passing Score Estimator</div>
+
+      <div class="slider-group">
+        <label><span>MBE Scaled Score (50%)</span><span id="mbe-val">135 / 200</span></label>
+        <input type="range" id="mbe-slider" min="80" max="180" value="135" oninput="calcScore()" />
+      </div>
+
+      <div class="slider-group">
+        <label><span>MEE Average Essay (30% • 1–6 scale)</span><span id="mee-val">4.0</span></label>
+        <input type="range" id="mee-slider" min="1" max="6" step="0.5" value="4.0" oninput="calcScore()" />
+      </div>
+
+      <div class="slider-group">
+        <label><span>MPT Average Task (20% • 1–6 scale)</span><span id="mpt-val">4.0</span></label>
+        <input type="range" id="mpt-slider" min="1" max="6" step="0.5" value="4.0" oninput="calcScore()" />
+      </div>
+
+      <div class="score-banner">
+        <div style="font-size:13px; color:var(--muted);">Estimated Total UBE Score</div>
+        <div class="score-num" id="total-ube">268</div>
+        <div id="pass-status" style="font-weight:700; color:var(--green); margin-top:4px;">PASSING IN ALABAMA (260+ Required)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <button id="nav-cards" class="active" onclick="switchTab('cards')">Flashcards</button>
+  <button id="nav-quiz" onclick="switchTab('quiz')">MBE Quiz</button>
+  <button id="nav-score" onclick="switchTab('score')">260 Estimator</button>
+</nav>
+
+<script>
+  const FLASHCARDS = [
+    { id: 1, subject: "Civil Procedure", q: "What are the two requirements for Supplemental Jurisdiction under 28 U.S.C. § 1367?", a: "1) The additional claim must share a common nucleus of operative fact with the anchor federal claim; AND 2) In diversity-only cases, plaintiffs cannot use supplemental jurisdiction to overcome a lack of complete diversity." },
+    { id: 2, subject: "Constitutional Law", q: "When does Strict Scrutiny apply under the Equal Protection Clause?", a: "When the government classifies based on a suspect class (race, national origin, or state alienage classifications) or burdens a fundamental right. The government must prove the law is narrowly tailored to achieve a compelling interest." },
+    { id: 3, subject: "Contracts", q: "Under UCC § 2-207 (Battle of the Forms), when do additional terms in an acceptance become part of a contract between merchants?", a: "Automatically, UNLESS: (1) the offer expressly limits acceptance to the terms of the offer; (2) the new terms materially alter the contract; or (3) the offeror objects within a reasonable time." },
+    { id: 4, subject: "Criminal Law", q: "What is required to validly invoke the Fifth Amendment right to Miranda counsel?", a: "The suspect must be in custody and subject to interrogation, and must make an unambiguous, unequivocal request for an attorney. Once invoked, police must stop all questioning until counsel is present." },
+    { id: 5, subject: "Evidence", q: "When is a Statement Against Interest admissible under FRE 804(b)(3)?", a: "Only when the declarant is UNAVAILABLE, and the statement was so contrary to the declarant's pecuniary, proprietary, or penal interest that a reasonable person would not have made it unless true." },
+    { id: 6, subject: "Real Property", q: "What are the four unities required to create a Joint Tenancy with Right of Survivorship?", a: "Time, Title, Interest, and Possession (TTIP), plus clear language expressing the right of survivorship." },
+    { id: 7, subject: "Torts", q: "What are the elements of Negligence Per Se?", a: "1) A statute sets a specific standard of conduct; 2) The plaintiff is within the class of persons the statute was designed to protect; and 3) The harm suffered is the type of harm the statute was designed to prevent." },
+    { id: 8, subject: "Business Associations", q: "When can a court pierce the corporate veil to hold shareholders personally liable?", a: "When shareholders abuse the corporate form (such as commingling personal and corporate funds or severe undercapitalization at formation) and failing to pierce would sanction fraud or promote injustice." }
+  ];
+
+  const QUIZZES = [
+    {
+      subject: "Evidence",
+      q: "At a battery trial, the plaintiff calls a bystander to testify that immediately after being struck, the plaintiff shouted, 'Watch out, that man in the red jacket just hit me!' Is the bystander's testimony admissible?",
+      options: [
+        "No, because it is hearsay not within any exception.",
+        "Yes, as an excited utterance and present sense impression.",
+        "Yes, solely to impeach the defendant.",
+        "No, unless the plaintiff is unavailable to testify."
+      ],
+      correct: 1,
+      exp: "Under FRE 803(1) and 803(2), statements describing an event made while perceiving it (present sense impression) or made while under the stress of excitement caused by the event (excited utterance) are admissible regardless of declarant availability."
+    },
+    {
+      subject: "Contracts",
+      q: "A buyer emails a seller offering $5,000 for 100 custom chairs. The seller replies, 'I accept, provided you pay an extra $300 delivery fee.' No chairs are shipped. Do the parties have an enforceable contract?",
+      options: [
+        "Yes, for $5,000, because the delivery fee is a mere proposal.",
+        "Yes, for $5,300, because both parties are merchants.",
+        "No, because the seller's reply was a counteroffer conditioned on assent to the delivery fee.",
+        "Yes, because the UCC eliminates the mirror image rule."
+      ],
+      correct: 2,
+      exp: "Under UCC § 2-207(1), a definite expression of acceptance operates as an acceptance UNLESS acceptance is expressly made conditional on assent to the additional or different terms ('provided you pay...')."
+    },
+    {
+      subject: "Civil Procedure",
+      q: "A citizen of Alabama sues a citizen of Georgia in federal court in Alabama for $60,000 in damages arising from a car crash. Does the federal court have diversity jurisdiction?",
+      options: [
+        "Yes, because the parties are citizens of different states.",
+        "No, because the amount in controversy does not exceed $75,000.",
+        "Yes, because the crash occurred in Alabama.",
+        "No, because the plaintiff is a citizen of the forum state."
+      ],
+      correct: 1,
+      exp: "Under 28 U.S.C. § 1332, diversity jurisdiction requires complete diversity AND an amount in controversy that strictly exceeds $75,000 (exclusive of interest and costs)."
+    },
+    {
+      subject: "Business Associations",
+      q: "A corporation's board of directors approves a merger after reviewing an independent valuation report and debating the terms for three hours. The merger later loses money. Will the directors be personally liable for breach of the duty of care?",
+      options: [
+        "Yes, because the merger caused financial loss to shareholders.",
+        "No, because the Business Judgment Rule protects informed, good-faith decisions.",
+        "Yes, unless shareholders unanimously ratified the merger.",
+        "No, because directors never owe a duty of care in mergers."
+      ],
+      correct: 1,
+      exp: "Under the Business Judgment Rule, courts will not second-guess business decisions that turn out poorly so long as the directors acted on an informed basis, in good faith, and without a conflict of interest."
+    }
+  ];
+
+  let currentSubject = "ALL";
+  let cardIdx = 0;
+  let quizIdx = 0;
+  let quizAnswered = false;
+
+  let progress = JSON.parse(localStorage.getItem("alabamaBarProgress") || '{"mastered":[],"quizCorrect":0,"quizTotal":0}');
+
+  function saveProgress() {
+    localStorage.setItem("alabamaBarProgress", JSON.stringify(progress));
+    document.getElementById("mastered-count").textContent = "Mastered: " + progress.mastered.length;
+    const acc = progress.quizTotal ? Math.round((progress.quizCorrect / progress.quizTotal) * 100) : 0;
+    document.getElementById("quiz-score").textContent = "Accuracy: " + acc + "% (" + progress.quizCorrect + "/" + progress.quizTotal + ")";
+  }
+
+  function filteredCards() {
+    return currentSubject === "ALL" ? FLASHCARDS : FLASHCARDS.filter(c => c.subject === currentSubject);
+  }
+
+  function filteredQuizzes() {
+    return currentSubject === "ALL" ? QUIZZES : QUIZZES.filter(q => q.subject === currentSubject);
+  }
+
+  function changeSubject() {
+    currentSubject = document.getElementById("subject-select").value;
+    cardIdx = 0;
+    quizIdx = 0;
+    renderCard();
+    renderQuiz();
+  }
+
+  function renderCard() {
+    const list = filteredCards();
+    if (!list.length) return;
+    if (cardIdx >= list.length) cardIdx = 0;
+    const c = list[cardIdx];
+    document.getElementById("card-counter").textContent = `Card ${cardIdx + 1} of ${list.length}`;
+    document.getElementById("card-subject").textContent = c.subject + (progress.mastered.includes(c.id) ? " ✓" : "");
+    document.getElementById("card-front").textContent = c.q;
+    const back = document.getElementById("card-back");
+    back.textContent = c.a;
+    back.style.display = "none";
+  }
+
+  function toggleRule() {
+    const back = document.getElementById("card-back");
+    back.style.display = back.style.display === "none" ? "block" : "none";
+  }
+
+  function markMastered() {
+    const list = filteredCards();
+    const id = list[cardIdx].id;
+    if (!progress.mastered.includes(id)) progress.mastered.push(id);
+    saveProgress();
+    nextCard();
+  }
+
+  function nextCard() {
+    const list = filteredCards();
+    cardIdx = (cardIdx + 1) % list.length;
+    renderCard();
+  }
+
+  function renderQuiz() {
+    const list = filteredQuizzes();
+    const qBox = document.getElementById("quiz-question");
+    const optBox = document.getElementById("quiz-options");
+    const expBox = document.getElementById("quiz-explanation");
+    const nextBtn = document.getElementById("quiz-next-btn");
+
+    expBox.style.display = "none";
+    nextBtn.classList.add("hidden");
+    quizAnswered = false;
+
+    if (!list.length) {
+      document.getElementById("quiz-counter").textContent = "0 Questions";
+      document.getElementById("quiz-subject").textContent = currentSubject;
+      qBox.textContent = "No multiple-choice questions in this subject yet. Switch to 'All 8 Alabama Subjects' or add your own in the QUIZZES list!";
+      optBox.innerHTML = "";
+      return;
+    }
+
+    if (quizIdx >= list.length) quizIdx = 0;
+    const item = list[quizIdx];
+    document.getElementById("quiz-counter").textContent = `Question ${quizIdx + 1} of ${list.length}`;
+    document.getElementById("quiz-subject").textContent = item.subject;
+    qBox.textContent = item.q;
+    optBox.innerHTML = "";
+
+    item.options.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = opt;
+      btn.onclick = () => selectAnswer(i, btn);
+      optBox.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(idx, btnEl) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    const item = filteredQuizzes()[quizIdx];
+    const buttons = document.querySelectorAll(".option-btn");
+
+    progress.quizTotal++;
+    if (idx === item.correct) {
+      btnEl.classList.add("correct");
+      progress.quizCorrect++;
+    } else {
+      btnEl.classList.add("wrong");
+      buttons[item.correct].classList.add("correct");
+    }
+    saveProgress();
+
+    const expBox = document.getElementById("quiz-explanation");
+    expBox.textContent = item.exp;
+    expBox.style.display = "block";
+    document.getElementById("quiz-next-btn").classList.remove("hidden");
+  }
+
+  function nextQuiz() {
+    const list = filteredQuizzes();
+    quizIdx = (quizIdx + 1) % list.length;
+    renderQuiz();
+  }
+
+  function calcScore() {
+    const mbe = parseInt(document.getElementById("mbe-slider").value, 10);
+    const mee = parseFloat(document.getElementById("mee-slider").value);
+    const mpt = parseFloat(document.getElementById("mpt-slider").value);
+
+    document.getElementById("mbe-val").textContent = `${mbe} / 200`;
+    document.getElementById("mee-val").textContent = mee.toFixed(1);
+    document.getElementById("mpt-val").textContent = mpt.toFixed(1);
+
+    const writtenScaled = 80 + ((mee * 0.6 + mpt * 0.4) - 1) * 20;
+    const total = Math.round(mbe + writtenScaled);
+    document.getElementById("total-ube").textContent = total;
+
+    const status = document.getElementById("pass-status");
+    if (total >= 260) {
+      status.textContent = "PASSING IN ALABAMA (260+ Required)";
+      status.style.color = "var(--green)";
+    } else {
+      status.textContent = `${260 - total} POINTS BELOW ALABAMA'S 260 MINIMUM`;
+      status.style.color = "var(--red)";
+    }
+  }
+
+  function switchTab(tab) {
+    ["cards", "quiz", "score"].forEach(t => {
+      document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+    });
+    document.getElementById("subject-bar").style.display = tab === "score" ? "none" : "flex";
+  }
+
+  saveProgress();
+  renderCard();
+  renderQuiz();
+  calcScore();
+</script>
+</body>
+</html>
