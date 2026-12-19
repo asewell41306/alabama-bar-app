@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" id="meta-theme-color" content="#881337" />
-  <title>BarMaster • Alabama Bar Prep</title>
+  <title>BarMaster • 50-State Bar Prep</title>
   <link id="app-manifest" rel="manifest" />
   <style>
     :root {
@@ -23,7 +23,6 @@
       --red: #dc2626;
       --red-bg: #fef2f2;
     }
-
     body[data-theme="crimson"]  { --primary: #881337; --primary-dark: #4c0519; --primary-soft: #fff1f2; --bg: #faf8f9; }
     body[data-theme="coral"]    { --primary: #c2410c; --primary-dark: #7c2d12; --primary-soft: #fff7ed; --bg: #faf9f7; }
     body[data-theme="amber"]    { --primary: #b45309; --primary-dark: #78350f; --primary-soft: #fffbeb; --bg: #faf9f5; }
@@ -34,107 +33,29 @@
     body[data-theme="pink"]     { --primary: #be185d; --primary-dark: #831843; --primary-soft: #fdf2f8; --bg: #fdf8fa; }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 88px;
-      transition: background 0.25s ease;
-    }
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      padding: 14px 16px 12px;
-      position: sticky;
-      top: 0;
-      z-index: 25;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
-    }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 88px; }
+    header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; padding: 14px 16px 12px; position: sticky; top: 0; z-index: 25; box-shadow: 0 2px 10px rgba(0,0,0,0.16); }
     .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .brand h1 { margin: 0; font-size: 17px; font-weight: 800; }
-    .brand span { font-size: 11px; opacity: 0.88; display: block; }
+    .brand span { font-size: 11px; opacity: 0.9; display: block; }
     .header-actions { display: flex; align-items: center; gap: 6px; }
-    .pill-select, .icon-pill {
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.32);
-      border-radius: 20px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .pill-select, .icon-pill { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 20px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; max-width: 135px; }
     .pill-select option { color: #0f172a; background: #fff; }
-    .palette-drawer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      background: rgba(0,0,0,0.24);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-top: 10px;
-    }
-    .swatch {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.45);
-      cursor: pointer;
-      padding: 0;
-    }
+    .palette-drawer { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: rgba(0,0,0,0.24); border-radius: 12px; padding: 8px 10px; margin-top: 10px; }
+    .swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); cursor: pointer; padding: 0; }
     .swatch.active { transform: scale(1.18); border: 2.5px solid #fff; }
-    .gamify-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(0,0,0,0.2);
-      border-radius: 10px;
-      padding: 7px 12px;
-      margin-top: 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
+    .gamify-bar { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); border-radius: 10px; padding: 7px 12px; margin-top: 10px; font-size: 11.5px; font-weight: 700; }
     .xp-track { flex: 1; height: 7px; background: rgba(255,255,255,0.22); border-radius: 99px; margin: 0 10px; overflow: hidden; }
     .xp-fill { height: 100%; background: #fde047; width: 0%; transition: width 0.3s ease; }
 
     .container { max-width: 560px; margin: 0 auto; padding: 14px; }
     .controls-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
     .filter-row { display: flex; gap: 8px; align-items: center; }
-    select, input[type="text"], input[type="date"], textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      font-family: inherit;
-    }
-    .redemption-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    select, input[type="text"], input[type="date"], textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); font-size: 14px; font-weight: 600; color: var(--text); font-family: inherit; }
+    .redemption-toggle { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .redemption-toggle.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 2px 10px rgba(15,23,42,0.05);
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
+    .card { background: var(--card); border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(15,23,42,0.05); margin-bottom: 14px; border: 1px solid var(--border); }
     .meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; color: var(--muted); font-weight: 600; }
     .badge { display: inline-block; background: var(--primary-soft); color: var(--primary); font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; }
     .badge-gold { background: #fef3c7; color: #b45309; }
@@ -206,10 +127,7 @@
     </div>
     <div class="header-actions">
       <button class="icon-pill" onclick="togglePalette()" title="Change App Color">🎨 Theme</button>
-      <select class="pill-select" id="state-select" aria-label="Select State">
-        <option value="AL">Alabama</option>
-        <option value="SOON" disabled>More States Soon</option>
-      </select>
+      <select class="pill-select" id="state-select" onchange="onStateChange()" aria-label="Select State"></select>
     </div>
   </div>
 
@@ -235,7 +153,7 @@
 <div class="container">
   <div class="controls-stack" id="filter-controls">
     <select id="subject-select" onchange="onFilterChange()">
-      <option value="ALL">All 8 Alabama UBE Subjects</option>
+      <option value="ALL">All 8 Core Tested Subjects</option>
       <option value="Civil Procedure">Civil Procedure (MBE/MEE)</option>
       <option value="Constitutional Law">Constitutional Law (MBE/MEE)</option>
       <option value="Contracts">Contracts & Sales (MBE/MEE)</option>
@@ -312,7 +230,7 @@
     <div class="card" id="panel-mee">
       <div class="meta-row">
         <span id="mee-pos">Essay 1 of 1</span>
-        <span class="badge badge-gold">30% of AL UBE</span>
+        <span class="badge badge-gold">Written Essay</span>
       </div>
       <span class="badge" id="mee-subject">Subject</span>
       <div class="question-text" id="mee-prompt">Loading...</div>
@@ -330,7 +248,7 @@
         <span id="mpt-pos">Task 1 of 2</span>
         <span class="timer-pill" id="mpt-timer" onclick="toggleMptTimer()" style="cursor:pointer;">⏱ 90:00 (Tap to Start)</span>
       </div>
-      <span class="badge badge-gold">20% of AL UBE • Closed Universe</span>
+      <span class="badge badge-gold">Closed-Universe File & Library</span>
       <div class="question-text" id="mpt-title">Loading...</div>
       <div class="mpt-doc" id="mpt-memo"></div>
       <div class="mpt-doc" id="mpt-library"></div>
@@ -342,14 +260,23 @@
       <button class="btn btn-primary" onclick="nextMpt()">Next MPT Workshop</button>
     </div>
   </div>
-
-  <!-- 4. ALABAMA ROADMAP, SINGLE CARD & BULK IMPORTER -->
+    <!-- 4. STATE ROADMAP, CUSTOM CARDS & GOOGLE SHEETS SYNC -->
   <div id="view-alabama" class="hidden">
     <div class="card">
-      <span class="badge badge-gold">Alabama Admission Checklist</span>
-      <div class="question-text" style="margin-bottom:6px;">Path to the Alabama State Bar</div>
-      <p style="font-size:13px; color:var(--muted); margin-top:0;">Track Alabama's UBE score rules, state-specific law course, and key exam distinctions:</p>
+      <span class="badge badge-gold" id="state-roadmap-badge">State Bar Roadmap</span>
+      <div class="question-text" id="state-roadmap-title" style="margin-bottom:6px;">Alabama Bar Requirements</div>
+      <p id="state-roadmap-note" style="font-size:13px; color:var(--muted); margin-top:0;"></p>
       <div id="alabama-checklist"></div>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-green">Google Sheets Live Sync</span>
+      <div class="question-text" style="margin-bottom:6px;">Import Cards or Quizzes from a Google Sheet</div>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
+        In Google Sheets, click <strong>File &gt; Share &gt; Publish to web</strong>, choose <strong>CSV</strong>, and paste the link below:
+      </p>
+      <input type="text" id="gsheet-url-input" placeholder="https://google.com" style="margin-bottom:8px;" />
+      <button class="btn btn-primary" onclick="loadGoogleSheet()">Sync Google Sheet (+50 XP)</button>
     </div>
 
     <div class="card">
@@ -371,19 +298,19 @@
     </div>
 
     <div class="card">
-      <span class="badge badge-green">Bulk Deck Importer</span>
+      <span class="badge badge-green">Bulk Text Importer</span>
       <div class="question-text" style="margin-bottom:6px;">Paste Multiple Flashcards at Once</div>
       <p style="font-size:12.5px; color:var(--muted); margin-top:0;">Format one card per line: <strong>Subject | Question | Black-Letter Rule</strong></p>
-      <textarea id="bulk-import-text" rows="5" placeholder="Evidence | What is FRE 803(2)? | Excited utterance: statement relating to a startling event made while under stress of excitement."></textarea>
+      <textarea id="bulk-import-text" rows="4" placeholder="Evidence | What is FRE 803(2)? | Excited utterance: statement relating to a startling event made while under stress of excitement."></textarea>
       <button class="btn btn-primary" onclick="importBulkCards()">Import All Lines (+50 XP)</button>
     </div>
   </div>
 
-  <!-- 5. STATS, COUNTDOWN & 260 CALCULATOR -->
+  <!-- 5. STATS, COUNTDOWN & SCORE CALCULATOR -->
   <div id="view-stats" class="hidden">
     <div class="card">
       <span class="badge">Exam Countdown & Daily Goal</span>
-      <div class="question-text" style="margin-bottom:8px;">Target Alabama Bar Exam Date</div>
+      <div class="question-text" style="margin-bottom:8px;">Target Bar Exam Date</div>
       <div class="filter-row">
         <input type="date" id="exam-date-input" onchange="saveExamDate()" />
       </div>
@@ -411,8 +338,8 @@
     </div>
 
     <div class="card">
-      <span class="badge badge-gold">Alabama UBE Weighting</span>
-      <div class="question-text" style="margin-bottom:12px;">260 Passing Score Estimator</div>
+      <span class="badge badge-gold" id="calc-badge">UBE Score Weighting</span>
+      <div class="question-text" id="calc-title" style="margin-bottom:12px;">260 Passing Score Estimator</div>
 
       <div class="slider-group">
         <label><span>MBE Scaled Score (50%)</span><span id="mbe-val">135 / 200</span></label>
@@ -432,13 +359,14 @@
       <div class="score-banner">
         <div style="font-size:11.5px; color:var(--muted); font-weight:700;">ESTIMATED TOTAL UBE SCORE</div>
         <div class="score-num" id="total-ube">268</div>
-        <div id="pass-status" style="font-weight:800; font-size:13px; color:var(--green); margin-top:4px;">PASSING IN ALABAMA (260+ Required)</div>
+        <div id="pass-status" style="font-weight:800; font-size:13px; color:var(--green); margin-top:4px;">PASSING (260+ Required)</div>
       </div>
     </div>
 
     <div class="card">
-      <span class="badge">Sync & Backup</span>
-      <div class="btn-row" style="margin-top:4px;">
+      <span class="badge">Private Device Sync & Backup</span>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Your progress is stored privately on this device only. Copy a backup code to transfer to another device:</p>
+      <div class="btn-row">
         <button class="btn btn-secondary" onclick="exportData()">Copy Backup Code</button>
         <button class="btn btn-secondary" onclick="importData()">Restore Backup</button>
       </div>
@@ -450,14 +378,12 @@
   <button id="nav-cards" class="active" onclick="switchView('cards')"><span class="icon">🗂️</span>Cards</button>
   <button id="nav-quiz" onclick="switchView('quiz')"><span class="icon">⏱️</span>MBE</button>
   <button id="nav-written" onclick="switchView('written')"><span class="icon">✍️</span>MEE/MPT</button>
-  <button id="nav-alabama" onclick="switchView('alabama')"><span class="icon">🏛️</span>AL Bar</button>
-  <button id="nav-stats" onclick="switchView('stats')"><span class="icon">📊</span>260 Stats</button>
+  <button id="nav-alabama" onclick="switchView('alabama')"><span class="icon">🏛️</span>State</button>
+  <button id="nav-stats" onclick="switchView('stats')"><span class="icon">📊</span>Stats</button>
 </nav>
 
-<!-- 1. Base Questions File -->
+<script src="states.js"></script>
 <script src="questions.js"></script>
-
-<!-- 2. Modular Expansion Pack Loader (plug in unlimited pack-*.js files!) -->
 <script>
   window.registerBarPack = function(pack) {
     if (pack.cards) window.BAR_CARDS = (window.BAR_CARDS || []).concat(pack.cards);
@@ -466,22 +392,16 @@
     if (pack.mpt) window.BAR_MPT = (window.BAR_MPT || []).concat(pack.mpt);
   };
 </script>
-<!-- To add future packs, upload the .js file to GitHub and add a line like: -->
 <script src="pack-custom.js"></script>
 
 <script>
   const THEME_HEX = {
-    crimson: "#881337",
-    coral: "#c2410c",
-    amber: "#b45309",
-    sage: "#15803d",
-    teal: "#0f766e",
-    indigo: "#3730a3",
-    lavender: "#6d28d9",
-    pink: "#be185d"
+    crimson: "#881337", coral: "#c2410c", amber: "#b45309", sage: "#15803d",
+    teal: "#0f766e", indigo: "#3730a3", lavender: "#6d28d9", pink: "#be185d"
   };
 
   const defaultState = {
+    stateCode: "AL",
     theme: "crimson",
     xp: 0,
     streak: 1,
@@ -491,11 +411,13 @@
     cardLevels: {},
     missedQuizIds: [],
     customCards: [],
+    customQuizzes: [],
     alChecks: {},
+    savedSheetUrl: "",
     quizStats: { correct: 0, total: 0 }
   };
 
-  let appState = Object.assign({}, defaultState, JSON.parse(localStorage.getItem("barMasterAL_v2") || "{}"));
+  let appState = Object.assign({}, defaultState, JSON.parse(localStorage.getItem("barMaster_v3") || "{}"));
 
   (function initDay() {
     const today = new Date().toDateString();
@@ -509,8 +431,33 @@
   })();
 
   function persist() {
-    localStorage.setItem("barMasterAL_v2", JSON.stringify(appState));
+    localStorage.setItem("barMaster_v3", JSON.stringify(appState));
     updateHeaderUI();
+  }
+
+  function populateStates() {
+    const sel = document.getElementById("state-select");
+    const states = window.US_STATES || { AL: { name: "Alabama", type: "UBE", pass: 260, mpre: 75, note: "Requires 260 UBE + Online Alabama Law Course." } };
+    sel.innerHTML = "";
+    Object.keys(states).sort((a, b) => states[a].name.localeCompare(states[b].name)).forEach(code => {
+      const opt = document.createElement("option");
+      opt.value = code;
+      opt.textContent = states[code].name;
+      if (code === appState.stateCode) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  function getActiveState() {
+    const states = window.US_STATES || {};
+    return states[appState.stateCode] || { name: "Alabama", type: "UBE", pass: 260, mpre: 75, note: "Requires 260 UBE + Online Alabama Law Course." };
+  }
+
+  function onStateChange() {
+    appState.stateCode = document.getElementById("state-select").value;
+    persist();
+    renderStateRoadmap();
+    calcScore();
   }
 
   function setTheme(themeName) {
@@ -531,15 +478,16 @@
 
   function updateManifestIcon(hex) {
     const encodedHex = encodeURIComponent(hex);
+    const code = appState.stateCode || "AL";
     const manifest = {
-      name: "BarMaster • Alabama Bar Prep",
-      short_name: "Alabama Bar",
+      name: "BarMaster • 50-State Bar Prep",
+      short_name: "BarMaster",
       start_url: ".",
       display: "standalone",
       background_color: hex,
       theme_color: hex,
       icons: [{
-        src: `data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='${encodedHex}'/><text x='50' y='67' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>AL</text></svg>`,
+        src: `data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='${encodedHex}'/><text x='50' y='67' font-size='50' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>${code}</text></svg>`,
         sizes: "512x512",
         type: "image/svg+xml"
       }]
@@ -575,41 +523,29 @@
   }
 
   function updateCountdownBanner() {
-    if (!appState.examDate) return;
-    const target = new Date(appState.examDate + "T08:00:00");
-    const days = Math.ceil((target - new Date()) / 86400000);
+    const st = getActiveState();
     const banner = document.getElementById("countdown-banner");
     const detail = document.getElementById("countdown-detail");
+    const target = appState.examDate ? new Date(appState.examDate + "T08:00:00") : null;
+    const days = target ? Math.ceil((target - new Date()) / 86400000) : 0;
+
     if (days > 0) {
-      banner.textContent = `Alabama UBE • ${days} Days Left (Target: 260)`;
+      banner.textContent = `${st.name} (${st.type}) • ${days}d Left • Pass: ${st.pass}`;
       if (detail) detail.textContent = `${days} days until exam day • Recommended pace: 15 items/day`;
     } else {
-      banner.textContent = "Alabama UBE • 260 Passing Target";
-      if (detail) detail.textContent = "Set your upcoming Alabama Bar exam date above.";
+      banner.textContent = `${st.name} (${st.type}) • Passing Target: ${st.pass}`;
+      if (detail) detail.textContent = "Set your upcoming bar exam date above.";
     }
   }
 
-  let selectedSubject = "ALL";
-  let redemptionOnly = false;
-  let cardIdx = 0;
-  let quizIdx = 0;
-  let meeIdx = 0;
-  let mptIdx = 0;
-  let quizMode = "practice";
-  let examSet = [];
-  let examAnswers = [];
-  let quizLocked = false;
-  let quizTimer = null;
-  let quizSeconds = 108;
-  let mptTimer = null;
-  let mptSeconds = 5400;
-  let mptRunning = false;
+  let selectedSubject = "ALL", redemptionOnly = false;
+  let cardIdx = 0, quizIdx = 0, meeIdx = 0, mptIdx = 0;
+  let quizMode = "practice", examSet = [], examAnswers = [], quizLocked = false;
+  let quizTimer = null, quizSeconds = 108, mptTimer = null, mptSeconds = 5400, mptRunning = false;
 
   function onFilterChange() {
     selectedSubject = document.getElementById("subject-select").value;
-    cardIdx = 0;
-    quizIdx = 0;
-    meeIdx = 0;
+    cardIdx = 0; quizIdx = 0; meeIdx = 0;
     renderCard();
     if (quizMode === "practice") renderQuiz();
     renderMee();
@@ -617,11 +553,9 @@
 
   function toggleRedemption() {
     redemptionOnly = !redemptionOnly;
-    const btn = document.getElementById("redemption-btn");
-    btn.classList.toggle("active", redemptionOnly);
+    document.getElementById("redemption-btn").classList.toggle("active", redemptionOnly);
     document.getElementById("redemption-status").textContent = redemptionOnly ? "ON" : "OFF";
-    cardIdx = 0;
-    quizIdx = 0;
+    cardIdx = 0; quizIdx = 0;
     renderCard();
     if (quizMode === "practice") renderQuiz();
   }
@@ -638,7 +572,7 @@
   }
 
   function getFilteredQuizzes() {
-    let list = window.BAR_QUIZZES || [];
+    let list = [...(window.BAR_QUIZZES || []), ...(appState.customQuizzes || [])];
     if (selectedSubject !== "ALL") list = list.filter(q => q.subject === selectedSubject);
     if (redemptionOnly) list = list.filter(q => (appState.missedQuizIds || []).includes(q.id));
     return list;
@@ -651,7 +585,7 @@
       document.getElementById("card-box-status").textContent = redemptionOnly ? "All Caught Up!" : "Empty";
       document.getElementById("card-front").textContent = redemptionOnly
         ? "Zero missed cards left in this filter! Turn off Redemption Mode or switch subjects."
-        : "No cards found. Make sure questions.js is uploaded in the same folder.";
+        : "No cards found.";
       document.getElementById("card-back").style.display = "none";
       document.getElementById("flip-btn").classList.add("hidden");
       document.getElementById("srs-buttons").classList.add("hidden");
@@ -738,9 +672,7 @@
 
     if (!list.length) {
       document.getElementById("quiz-pos").textContent = "0 Questions";
-      qBox.textContent = redemptionOnly
-        ? "Zero missed MBE questions left! Great work."
-        : "No questions available in this filter.";
+      qBox.textContent = redemptionOnly ? "Zero missed MBE questions left! Great work." : "No questions available in this filter.";
       optBox.innerHTML = "";
       clearInterval(quizTimer);
       return;
@@ -759,9 +691,7 @@
       const btn = document.createElement("button");
       btn.className = "option-btn";
       btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
-      if (quizMode === "exam" && examAnswers[quizIdx] === idx) {
-        btn.classList.add("selected-exam");
-      }
+      if (quizMode === "exam" && examAnswers[quizIdx] === idx) btn.classList.add("selected-exam");
       btn.onclick = () => handleQuizPick(idx, btn);
       optBox.appendChild(btn);
     });
@@ -800,9 +730,7 @@
     } else {
       btn.classList.add("wrong");
       allBtns[item.correct].classList.add("correct");
-      if (!(appState.missedQuizIds || []).includes(item.id)) {
-        appState.missedQuizIds.push(item.id);
-      }
+      if (!(appState.missedQuizIds || []).includes(item.id)) appState.missedQuizIds.push(item.id);
       addXP(5, "Added to Redemption Deck +5 XP", true);
     }
 
@@ -815,12 +743,8 @@
 
   function nextQuiz() {
     if (quizMode === "exam") {
-      if (quizIdx < examSet.length - 1) {
-        quizIdx++;
-        renderQuiz();
-      } else {
-        finishExamSet();
-      }
+      if (quizIdx < examSet.length - 1) { quizIdx++; renderQuiz(); }
+      else finishExamSet();
       return;
     }
     const list = getFilteredQuizzes();
@@ -836,8 +760,7 @@
     review.innerHTML = "";
 
     examSet.forEach((q, i) => {
-      const userAns = examAnswers[i];
-      const isRight = userAns === q.correct;
+      const isRight = examAnswers[i] === q.correct;
       appState.quizStats.total++;
       if (isRight) {
         score++;
@@ -850,12 +773,9 @@
       const div = document.createElement("div");
       div.className = "mpt-doc";
       div.style.borderLeft = `4px solid ${isRight ? "var(--green)" : "var(--red)"}`;
-      div.innerHTML = `
-        <strong>Q${i + 1} (${q.subject}): ${isRight ? "Correct ✓" : "Missed ✗"}</strong><br/>
+      div.innerHTML = `<strong>Q${i + 1} (${q.subject}): ${isRight ? "Correct ✓" : "Missed ✗"}</strong><br/>
         <span style="color:var(--muted);">${q.q}</span><br/><br/>
-        <strong>Answer:</strong> ${q.options[q.correct]}<br/>
-        <span>${q.exp}</span>
-      `;
+        <strong>Answer:</strong> ${q.options[q.correct]}<br/><span>${q.exp}</span>`;
       review.appendChild(div);
     });
 
@@ -882,7 +802,7 @@
 
     if (!list.length) {
       document.getElementById("mee-pos").textContent = "0 Prompts";
-      document.getElementById("mee-prompt").textContent = "Switch to 'All 8 Alabama UBE Subjects' to view MEE prompts.";
+      document.getElementById("mee-prompt").textContent = "Switch to 'All 8 Core Tested Subjects' to view MEE prompts.";
       checklist.innerHTML = "";
       return;
     }
@@ -908,10 +828,7 @@
     });
   }
 
-  function toggleMeeRubric() {
-    document.getElementById("mee-rubric-box").classList.toggle("hidden");
-  }
-
+  function toggleMeeRubric() { document.getElementById("mee-rubric-box").classList.toggle("hidden"); }
   function nextMee() {
     let list = window.BAR_MEE || [];
     if (selectedSubject !== "ALL") list = list.filter(m => m.subject === selectedSubject);
@@ -948,22 +865,11 @@
     });
   }
 
-  function toggleMptRubric() {
-    document.getElementById("mpt-rubric-box").classList.toggle("hidden");
-  }
-
-  function nextMpt() {
-    const list = window.BAR_MPT || [];
-    mptIdx = (mptIdx + 1) % list.length;
-    renderMpt();
-  }
+  function toggleMptRubric() { document.getElementById("mpt-rubric-box").classList.toggle("hidden"); }
+  function nextMpt() { const list = window.BAR_MPT || []; mptIdx = (mptIdx + 1) % list.length; renderMpt(); }
 
   function toggleMptTimer() {
-    if (mptRunning) {
-      clearInterval(mptTimer);
-      mptRunning = false;
-      return;
-    }
+    if (mptRunning) { clearInterval(mptTimer); mptRunning = false; return; }
     mptRunning = true;
     mptTimer = setInterval(() => {
       mptSeconds--;
@@ -974,19 +880,32 @@
     }, 1000);
   }
 
-  function renderAlabamaChecklist() {
-    const items = window.ALABAMA_CHECKLIST || [];
+  function renderStateRoadmap() {
+    const st = getActiveState();
+    document.getElementById("state-roadmap-badge").textContent = `${st.name} (${st.type})`;
+    document.getElementById("state-roadmap-title").textContent = `${st.name} Bar Admission & Rules`;
+    document.getElementById("state-roadmap-note").textContent = `Passing Score: ${st.pass} • MPRE Minimum: ${st.mpre} • ${st.note}`;
+
+    const items = appState.stateCode === "AL"
+      ? (window.ALABAMA_CHECKLIST || [])
+      : [
+          `Achieve ${st.pass}+ on the ${st.name} Bar Exam (${st.type}).`,
+          `Score ${st.mpre}+ on the Multistate Professional Responsibility Examination (MPRE).`,
+          `Complete ${st.name}'s jurisdiction-specific law course / character & fitness filing.`
+        ];
+
     const box = document.getElementById("alabama-checklist");
     box.innerHTML = "";
     items.forEach((item, i) => {
+      const key = `${appState.stateCode}_${i}`;
       const lbl = document.createElement("label");
       lbl.className = "checklist-item";
       const cb = document.createElement("input");
       cb.type = "checkbox";
-      cb.checked = !!appState.alChecks[i];
+      cb.checked = !!appState.alChecks[key];
       cb.onchange = () => {
-        appState.alChecks[i] = cb.checked;
-        if (cb.checked) addXP(15, "Alabama Milestone! +15 XP");
+        appState.alChecks[key] = cb.checked;
+        if (cb.checked) addXP(15, "Milestone Checked! +15 XP");
         else persist();
       };
       const sp = document.createElement("span");
@@ -997,14 +916,83 @@
     });
   }
 
+  // --- LIVE GOOGLE SHEETS CSV SYNC ---
+  async function loadGoogleSheet() {
+    const url = document.getElementById("gsheet-url-input").value.trim();
+    if (!url.startsWith("http")) {
+      alert("Please paste a valid published Google Sheet CSV link.");
+      return;
+    }
+    try {
+      const res = await fetch(url);
+      const csvText = await res.text();
+      const rows = parseCSV(csvText);
+      let addedCards = 0, addedQuizzes = 0;
+
+      rows.forEach((cols, idx) => {
+        if (!cols || cols.length < 4) return;
+        const kind = cols[0].trim().toUpperCase();
+        if (kind === "TYPE" || kind.startsWith("#")) return;
+
+        if (kind === "CARD" && cols[2] && cols[3]) {
+          appState.customCards.push({
+            id: Date.now() + idx,
+            subject: cols[1].trim(),
+            q: cols[2].trim(),
+            a: cols[3].trim()
+          });
+          addedCards++;
+        } else if (kind === "QUIZ" && cols.length >= 7) {
+          const correctIdx = parseInt(cols[4].trim(), 10);
+          if (!isNaN(correctIdx)) {
+            appState.customQuizzes.push({
+              id: Date.now() + idx + 5000,
+              subject: cols[1].trim(),
+              q: cols[2].trim(),
+              options: cols[3].split(";").map(o => o.trim()).filter(Boolean),
+              correct: correctIdx,
+              exp: cols[5].trim(),
+              trap: cols[6].trim()
+            });
+            addedQuizzes++;
+          }
+        }
+      });
+
+      if (addedCards + addedQuizzes > 0) {
+        appState.savedSheetUrl = url;
+        addXP(50, `Synced ${addedCards} cards & ${addedQuizzes} quizzes!`);
+        renderCard();
+      } else {
+        alert("No valid rows found. Check that your columns are: Type, Subject, Prompt, Answer_or_Options, Correct_Index, Explanation, Trap");
+      }
+    } catch (err) {
+      alert("Could not load sheet. Make sure it is published to the web as CSV.");
+    }
+  }
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], val = "", inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i], next = text[i + 1];
+      if (ch === '"' && inQuotes && next === '"') { val += '"'; i++; }
+      else if (ch === '"') { inQuotes = !inQuotes; }
+      else if (ch === ',' && !inQuotes) { row.push(val); val = ""; }
+      else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+        if (ch === '\r' && next === '\n') i++;
+        row.push(val); rows.push(row); row = []; val = "";
+      } else { val += ch; }
+    }
+    if (val || row.length) { row.push(val); rows.push(row); }
+    return rows;
+  }
+
   function addCustomCard() {
     const subj = document.getElementById("new-card-subject").value;
     const q = document.getElementById("new-card-q").value.trim();
     const a = document.getElementById("new-card-a").value.trim();
-    if (!q || !a) {
-      alert("Please fill in both the prompt and the rule.");
-      return;
-    }
+    if (!q || !a) { alert("Please fill in both the prompt and the rule."); return; }
     appState.customCards.push({ id: Date.now(), subject: subj, q, a });
     document.getElementById("new-card-q").value = "";
     document.getElementById("new-card-a").value = "";
@@ -1020,12 +1008,7 @@
     lines.forEach((line, idx) => {
       const parts = line.split("|").map(s => s.trim());
       if (parts.length >= 3 && parts[1] && parts[2]) {
-        appState.customCards.push({
-          id: Date.now() + idx,
-          subject: parts[0],
-          q: parts[1],
-          a: parts[2]
-        });
+        appState.customCards.push({ id: Date.now() + idx, subject: parts[0], q: parts[1], a: parts[2] });
         added++;
       }
     });
@@ -1046,18 +1029,13 @@
     const masteredCount = all.filter(c => appState.cardLevels[c.id] === 3).length;
     document.getElementById("stat-mastered").textContent = `${masteredCount}/${all.length}`;
 
-    const acc = appState.quizStats.total
-      ? Math.round((appState.quizStats.correct / appState.quizStats.total) * 100)
-      : 0;
+    const acc = appState.quizStats.total ? Math.round((appState.quizStats.correct / appState.quizStats.total) * 100) : 0;
     document.getElementById("stat-accuracy").textContent = `${acc}%`;
 
     const missedTotal = all.filter(c => appState.cardLevels[c.id] === 1).length + (appState.missedQuizIds || []).length;
     document.getElementById("stat-missed").textContent = missedTotal;
 
-    const subjects = [
-      "Civil Procedure", "Constitutional Law", "Contracts", "Criminal Law",
-      "Evidence", "Real Property", "Torts", "Business Associations"
-    ];
+    const subjects = ["Civil Procedure", "Constitutional Law", "Contracts", "Criminal Law", "Evidence", "Real Property", "Torts", "Business Associations"];
     const container = document.getElementById("subject-bars");
     container.innerHTML = "";
 
@@ -1065,18 +1043,16 @@
       const sCards = all.filter(c => c.subject === subj);
       const sMastered = sCards.filter(c => appState.cardLevels[c.id] === 3).length;
       const pct = sCards.length ? Math.round((sMastered / sCards.length) * 100) : 0;
-
       const row = document.createElement("div");
       row.className = "subject-bar-row";
-      row.innerHTML = `
-        <div class="subject-bar-label"><span>${subj}</span><span>${sMastered}/${sCards.length} mastered</span></div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-      `;
+      row.innerHTML = `<div class="subject-bar-label"><span>${subj}</span><span>${sMastered}/${sCards.length} mastered</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>`;
       container.appendChild(row);
     });
   }
 
   function calcScore() {
+    const st = getActiveState();
     const mbe = parseInt(document.getElementById("mbe-slider").value, 10);
     const mee = parseFloat(document.getElementById("mee-slider").value);
     const mpt = parseFloat(document.getElementById("mpt-slider").value);
@@ -1089,23 +1065,22 @@
     const total = Math.round(mbe + writtenScaled);
     document.getElementById("total-ube").textContent = total;
 
+    const passTarget = st.type === "UBE" ? st.pass : 260;
+    document.getElementById("calc-title").textContent = `${st.name} Passing Estimator (${passTarget})`;
     const status = document.getElementById("pass-status");
-    if (total >= 260) {
-      status.textContent = "PASSING IN ALABAMA (260+ Required)";
+    if (total >= passTarget) {
+      status.textContent = `PASSING IN ${st.name.toUpperCase()} (${passTarget}+ Required)`;
       status.style.color = "var(--green)";
     } else {
-      status.textContent = `${260 - total} POINTS BELOW ALABAMA'S 260 MINIMUM`;
+      status.textContent = `${passTarget - total} POINTS BELOW ${st.name.toUpperCase()}'S ${passTarget} MINIMUM`;
       status.style.color = "var(--red)";
     }
   }
 
   function exportData() {
     const code = btoa(encodeURIComponent(JSON.stringify(appState)));
-    navigator.clipboard.writeText(code).then(() => {
-      addXP(0, "Backup code copied!");
-    }).catch(() => {
-      prompt("Copy your backup code:", code);
-    });
+    navigator.clipboard.writeText(code).then(() => addXP(0, "Backup code copied!"))
+      .catch(() => prompt("Copy your backup code:", code));
   }
 
   function importData() {
@@ -1113,6 +1088,7 @@
     if (!code) return;
     try {
       appState = Object.assign({}, defaultState, JSON.parse(decodeURIComponent(atob(code.trim()))));
+      populateStates();
       setTheme(appState.theme || "crimson");
       renderCard();
       renderStats();
@@ -1132,16 +1108,20 @@
     document.getElementById("redemption-btn").classList.toggle("hidden", view === "written");
 
     if (view === "stats") renderStats();
+    if (view === "alabama") renderStateRoadmap();
     if (view === "quiz" && quizMode === "practice") renderQuiz();
     else if (view !== "quiz") clearInterval(quizTimer);
   }
 
+  populateStates();
+  if (appState.savedSheetUrl) document.getElementById("gsheet-url-input").value = appState.savedSheetUrl;
   setTheme(appState.theme || "crimson");
   renderCard();
   renderMee();
   renderMpt();
-  renderAlabamaChecklist();
+  renderStateRoadmap();
   calcScore();
 </script>
 </body>
 </html>
+
