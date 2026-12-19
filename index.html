@@ -5,16 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" id="meta-theme-color" content="#7b1e26" />
+  <meta name="theme-color" id="meta-theme-color" content="#881337" />
   <title>BarMaster • Alabama Bar Prep</title>
   <link id="app-manifest" rel="manifest" />
   <style>
     :root {
-      --primary: #7b1e26;
-      --primary-dark: #581319;
-      --primary-soft: #fdf2f2;
-      --accent: #d97706;
-      --bg: #f8fafc;
+      --primary: #881337;
+      --primary-dark: #4c0519;
+      --primary-soft: #fff1f2;
+      --bg: #faf8f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -25,7 +24,6 @@
       --red-bg: #fef2f2;
     }
 
-    /* Aesthetic Rainbow & Pink Palettes */
     body[data-theme="crimson"]  { --primary: #881337; --primary-dark: #4c0519; --primary-soft: #fff1f2; --bg: #faf8f9; }
     body[data-theme="coral"]    { --primary: #c2410c; --primary-dark: #7c2d12; --primary-soft: #fff7ed; --bg: #faf9f7; }
     body[data-theme="amber"]    { --primary: #b45309; --primary-dark: #78350f; --primary-soft: #fffbeb; --bg: #faf9f5; }
@@ -52,14 +50,8 @@
       top: 0;
       z-index: 25;
       box-shadow: 0 2px 10px rgba(0,0,0,0.16);
-      transition: background 0.25s ease;
     }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .brand h1 { margin: 0; font-size: 17px; font-weight: 800; }
     .brand span { font-size: 11px; opacity: 0.88; display: block; }
     .header-actions { display: flex; align-items: center; gap: 6px; }
@@ -74,8 +66,6 @@
       cursor: pointer;
     }
     .pill-select option { color: #0f172a; background: #fff; }
-
-    /* Color Swatch Drawer */
     .palette-drawer {
       display: flex;
       justify-content: space-between;
@@ -92,15 +82,9 @@
       border-radius: 50%;
       border: 2px solid rgba(255,255,255,0.45);
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
       padding: 0;
     }
-    .swatch.active {
-      transform: scale(1.18);
-      border: 2.5px solid #ffffff;
-      box-shadow: 0 0 0 2px rgba(0,0,0,0.25);
-    }
-
+    .swatch.active { transform: scale(1.18); border: 2.5px solid #fff; }
     .gamify-bar {
       display: flex;
       justify-content: space-between;
@@ -112,20 +96,8 @@
       font-size: 11.5px;
       font-weight: 700;
     }
-    .xp-track {
-      flex: 1;
-      height: 7px;
-      background: rgba(255,255,255,0.22);
-      border-radius: 99px;
-      margin: 0 10px;
-      overflow: hidden;
-    }
-    .xp-fill {
-      height: 100%;
-      background: #fde047;
-      width: 10%;
-      transition: width 0.3s ease;
-    }
+    .xp-track { flex: 1; height: 7px; background: rgba(255,255,255,0.22); border-radius: 99px; margin: 0 10px; overflow: hidden; }
+    .xp-fill { height: 100%; background: #fde047; width: 0%; transition: width 0.3s ease; }
 
     .container { max-width: 560px; margin: 0 auto; padding: 14px; }
     .controls-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
@@ -153,11 +125,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .redemption-toggle.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+    .redemption-toggle.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 
     .card {
       background: var(--card);
@@ -167,62 +135,16 @@
       margin-bottom: 14px;
       border: 1px solid var(--border);
     }
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 6px;
-    }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .badge { display: inline-block; background: var(--primary-soft); color: var(--primary); font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; }
     .badge-gold { background: #fef3c7; color: #b45309; }
     .badge-green { background: var(--green-bg); color: var(--green); }
 
-    .question-text {
-      font-size: 16px;
-      line-height: 1.5;
-      font-weight: 600;
-      margin: 8px 0 14px;
-    }
-    .rule-box {
-      background: #f8fafc;
-      border-left: 4px solid var(--primary);
-      padding: 13px 14px;
-      border-radius: 8px;
-      font-size: 14px;
-      line-height: 1.55;
-      margin-top: 12px;
-      display: none;
-    }
-    .trap-note {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      color: #b45309;
-      font-size: 13px;
-    }
-    .btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 11px;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 10px;
-      transition: transform 0.08s ease, background 0.2s ease;
-    }
+    .question-text { font-size: 16px; line-height: 1.5; font-weight: 600; margin: 8px 0 14px; }
+    .rule-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 13px 14px; border-radius: 8px; font-size: 14px; line-height: 1.55; margin-top: 12px; display: none; }
+    .trap-note { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); color: #b45309; font-size: 13px; }
+
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 11px; font-size: 14.5px; font-weight: 700; cursor: pointer; margin-top: 10px; }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-secondary { background: #e2e8f0; color: var(--text); }
@@ -232,92 +154,22 @@
     .btn-row { display: flex; gap: 8px; margin-top: 10px; }
     .btn-row .btn { margin-top: 0; }
 
-    .option-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      margin-top: 8px;
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      background: #fff;
-      font-size: 14px;
-      line-height: 1.42;
-      cursor: pointer;
-    }
+    .option-btn { display: block; width: 100%; text-align: left; padding: 12px 14px; margin-top: 8px; border: 1.5px solid var(--border); border-radius: 11px; background: #fff; font-size: 14px; line-height: 1.42; cursor: pointer; }
     .option-btn.selected-exam { background: var(--primary-soft); border-color: var(--primary); font-weight: 700; }
     .option-btn.correct { background: var(--green-bg); border-color: var(--green); color: var(--green); font-weight: 700; }
     .option-btn.wrong { background: var(--red-bg); border-color: var(--red); color: var(--red); }
 
-    .timer-pill {
-      background: #fef3c7;
-      color: #b45309;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-weight: 800;
-      font-size: 12px;
-    }
-    .mode-switch {
-      display: flex;
-      background: #e2e8f0;
-      border-radius: 10px;
-      padding: 3px;
-      margin-bottom: 12px;
-    }
-    .mode-switch button {
-      flex: 1;
-      border: none;
-      background: none;
-      padding: 8px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .mode-switch button.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
+    .timer-pill { background: #fef3c7; color: #b45309; padding: 4px 10px; border-radius: 99px; font-weight: 800; font-size: 12px; }
+    .mode-switch { display: flex; background: #e2e8f0; border-radius: 10px; padding: 3px; margin-bottom: 12px; }
+    .mode-switch button { flex: 1; border: none; background: none; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .mode-switch button.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
 
-    .checklist-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-top: 8px;
-      background: #fff;
-      font-size: 13.5px;
-      line-height: 1.4;
-    }
+    .checklist-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; background: #fff; font-size: 13.5px; line-height: 1.4; }
     .checklist-item input { margin-top: 3px; accent-color: var(--primary); transform: scale(1.2); }
+    .mpt-doc { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 13.5px; line-height: 1.5; margin-bottom: 10px; }
 
-    .mpt-doc {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      margin-bottom: 10px;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .stat-tile {
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-    }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .stat-tile { background: var(--primary-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
     .stat-tile .num { font-size: 20px; font-weight: 800; color: var(--primary); }
     .stat-tile .lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
 
@@ -329,58 +181,14 @@
     .slider-group { margin-bottom: 14px; }
     .slider-group label { display: flex; justify-content: space-between; font-weight: 700; font-size: 13.5px; margin-bottom: 5px; }
     input[type="range"] { width: 100%; accent-color: var(--primary); }
-    .score-banner {
-      text-align: center;
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-    }
+    .score-banner { text-align: center; padding: 14px; border-radius: 12px; background: var(--primary-soft); border: 1px solid var(--border); }
     .score-num { font-size: 36px; font-weight: 800; color: var(--primary); }
 
-    .toast {
-      position: fixed;
-      top: 78px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 60;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
+    .toast { position: fixed; top: 78px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
     .toast.show { opacity: 1; }
 
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 6px 2px 10px;
-      z-index: 25;
-    }
-    nav button {
-      background: none;
-      border: none;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 4px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 6px 2px 10px; z-index: 25; }
+    nav button { background: none; border: none; font-size: 10.5px; font-weight: 700; color: var(--muted); padding: 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     nav button.active { color: var(--primary); }
     nav button span.icon { font-size: 17px; }
     .hidden { display: none !important; }
@@ -405,7 +213,6 @@
     </div>
   </div>
 
-  <!-- RAINBOW & PINK COLOR SELECTOR -->
   <div class="palette-drawer hidden" id="palette-drawer">
     <button class="swatch" data-t="crimson"  style="background:#881337;" title="Crimson Red"     onclick="setTheme('crimson')"></button>
     <button class="swatch" data-t="coral"    style="background:#ea580c;" title="Sunset Orange"   onclick="setTheme('coral')"></button>
@@ -426,7 +233,6 @@
 </header>
 
 <div class="container">
-  <!-- SUBJECT & REDEMPTION FILTER -->
   <div class="controls-stack" id="filter-controls">
     <select id="subject-select" onchange="onFilterChange()">
       <option value="ALL">All 8 Alabama UBE Subjects</option>
@@ -469,7 +275,7 @@
     </div>
   </div>
 
-  <!-- 2. MBE QUIZ & STAMINA MINI-EXAM -->
+  <!-- 2. MBE QUIZ & STAMINA SET -->
   <div id="view-quiz" class="hidden">
     <div class="mode-switch">
       <button id="qmode-practice" class="active" onclick="setQuizMode('practice')">Instant Feedback</button>
@@ -503,7 +309,6 @@
       <button id="wmode-mpt" onclick="setWrittenMode('mpt')">MPT Performance Lab (90m)</button>
     </div>
 
-    <!-- MEE PANEL -->
     <div class="card" id="panel-mee">
       <div class="meta-row">
         <span id="mee-pos">Essay 1 of 1</span>
@@ -520,7 +325,6 @@
       <button class="btn btn-primary" onclick="nextMee()">Next MEE Essay</button>
     </div>
 
-    <!-- MPT PANEL -->
     <div class="card hidden" id="panel-mpt">
       <div class="meta-row">
         <span id="mpt-pos">Task 1 of 2</span>
@@ -539,7 +343,7 @@
     </div>
   </div>
 
-  <!-- 4. ALABAMA ROADMAP & CUSTOM CARDS -->
+  <!-- 4. ALABAMA ROADMAP, SINGLE CARD & BULK IMPORTER -->
   <div id="view-alabama" class="hidden">
     <div class="card">
       <span class="badge badge-gold">Alabama Admission Checklist</span>
@@ -550,7 +354,7 @@
 
     <div class="card">
       <span class="badge badge-green">Add Custom Rule Card</span>
-      <div class="question-text" style="margin-bottom:10px;">Expand Your Personal Deck</div>
+      <div class="question-text" style="margin-bottom:10px;">Add Single Flashcard</div>
       <select id="new-card-subject" style="margin-bottom:8px;">
         <option value="Civil Procedure">Civil Procedure</option>
         <option value="Constitutional Law">Constitutional Law</option>
@@ -564,6 +368,14 @@
       <input type="text" id="new-card-q" placeholder="Issue or rule prompt..." style="margin-bottom:8px;" />
       <textarea id="new-card-a" rows="3" placeholder="Black-letter rule & elements..."></textarea>
       <button class="btn btn-primary" onclick="addCustomCard()">Save Card (+15 XP)</button>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-green">Bulk Deck Importer</span>
+      <div class="question-text" style="margin-bottom:6px;">Paste Multiple Flashcards at Once</div>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:0;">Format one card per line: <strong>Subject | Question | Black-Letter Rule</strong></p>
+      <textarea id="bulk-import-text" rows="5" placeholder="Evidence | What is FRE 803(2)? | Excited utterance: statement relating to a startling event made while under stress of excitement."></textarea>
+      <button class="btn btn-primary" onclick="importBulkCards()">Import All Lines (+50 XP)</button>
     </div>
   </div>
 
@@ -642,7 +454,21 @@
   <button id="nav-stats" onclick="switchView('stats')"><span class="icon">📊</span>260 Stats</button>
 </nav>
 
+<!-- 1. Base Questions File -->
 <script src="questions.js"></script>
+
+<!-- 2. Modular Expansion Pack Loader (plug in unlimited pack-*.js files!) -->
+<script>
+  window.registerBarPack = function(pack) {
+    if (pack.cards) window.BAR_CARDS = (window.BAR_CARDS || []).concat(pack.cards);
+    if (pack.quizzes) window.BAR_QUIZZES = (window.BAR_QUIZZES || []).concat(pack.quizzes);
+    if (pack.mee) window.BAR_MEE = (window.BAR_MEE || []).concat(pack.mee);
+    if (pack.mpt) window.BAR_MPT = (window.BAR_MPT || []).concat(pack.mpt);
+  };
+</script>
+<!-- To add future packs, upload the .js file to GitHub and add a line like: -->
+<!-- <script src="pack-custom.js"></script> -->
+
 <script>
   const THEME_HEX = {
     crimson: "#881337",
@@ -671,7 +497,6 @@
 
   let appState = Object.assign({}, defaultState, JSON.parse(localStorage.getItem("barMasterAL_v2") || "{}"));
 
-  // Daily streak & quota reset
   (function initDay() {
     const today = new Date().toDateString();
     if (appState.lastStudyDate !== today) {
@@ -764,14 +589,13 @@
     }
   }
 
-  // --- FILTERING & REDEMPTION MODE ---
   let selectedSubject = "ALL";
   let redemptionOnly = false;
   let cardIdx = 0;
   let quizIdx = 0;
   let meeIdx = 0;
   let mptIdx = 0;
-  let quizMode = "practice"; // 'practice' or 'exam'
+  let quizMode = "practice";
   let examSet = [];
   let examAnswers = [];
   let quizLocked = false;
@@ -820,7 +644,6 @@
     return list;
   }
 
-  // --- FLASHCARDS ---
   function renderCard() {
     const list = getFilteredCards();
     if (!list.length) {
@@ -828,7 +651,7 @@
       document.getElementById("card-box-status").textContent = redemptionOnly ? "All Caught Up!" : "Empty";
       document.getElementById("card-front").textContent = redemptionOnly
         ? "Zero missed cards left in this filter! Turn off Redemption Mode or switch subjects."
-        : "No cards found.";
+        : "No cards found. Make sure questions.js is uploaded in the same folder.";
       document.getElementById("card-back").style.display = "none";
       document.getElementById("flip-btn").classList.add("hidden");
       document.getElementById("srs-buttons").classList.add("hidden");
@@ -868,7 +691,6 @@
     renderCard();
   }
 
-  // --- MBE QUIZ & STAMINA SET ---
   function setQuizMode(mode) {
     quizMode = mode;
     document.getElementById("qmode-practice").classList.toggle("active", mode === "practice");
@@ -918,7 +740,7 @@
       document.getElementById("quiz-pos").textContent = "0 Questions";
       qBox.textContent = redemptionOnly
         ? "Zero missed MBE questions left! Great work."
-        : "No questions available in this subject filter.";
+        : "No questions available in this filter.";
       optBox.innerHTML = "";
       clearInterval(quizTimer);
       return;
@@ -1044,7 +866,6 @@
       `You scored ${score} / ${examSet.length} (${Math.round((score / examSet.length) * 100)}%)`;
   }
 
-  // --- MEE & MPT WRITTEN LAB ---
   function setWrittenMode(mode) {
     document.getElementById("wmode-mee").classList.toggle("active", mode === "mee");
     document.getElementById("wmode-mpt").classList.toggle("active", mode === "mpt");
@@ -1153,7 +974,6 @@
     }, 1000);
   }
 
-  // --- ALABAMA CHECKLIST & CUSTOM CARDS ---
   function renderAlabamaChecklist() {
     const items = window.ALABAMA_CHECKLIST || [];
     const box = document.getElementById("alabama-checklist");
@@ -1192,7 +1012,32 @@
     renderCard();
   }
 
-  // --- STATS, 260 CALCULATOR & BACKUP ---
+  function importBulkCards() {
+    const raw = document.getElementById("bulk-import-text").value.trim();
+    if (!raw) return;
+    const lines = raw.split("\n");
+    let added = 0;
+    lines.forEach((line, idx) => {
+      const parts = line.split("|").map(s => s.trim());
+      if (parts.length >= 3 && parts[1] && parts[2]) {
+        appState.customCards.push({
+          id: Date.now() + idx,
+          subject: parts[0],
+          q: parts[1],
+          a: parts[2]
+        });
+        added++;
+      }
+    });
+    if (added > 0) {
+      document.getElementById("bulk-import-text").value = "";
+      addXP(50, `Imported ${added} cards! +50 XP`);
+      renderCard();
+    } else {
+      alert("Use format: Subject | Question | Rule (one per line)");
+    }
+  }
+
   function renderStats() {
     document.getElementById("exam-date-input").value = appState.examDate || "";
     updateCountdownBanner();
@@ -1291,7 +1136,6 @@
     else if (view !== "quiz") clearInterval(quizTimer);
   }
 
-  // Boot App
   setTheme(appState.theme || "crimson");
   renderCard();
   renderMee();
