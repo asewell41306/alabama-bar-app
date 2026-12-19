@@ -1,53 +1,43 @@
 window.registerBarPack({
-  cards: [
+  "cards": [
     {
-      id: 1001,
-      subject: "Evidence",
-      q: "Present Sense Impression (FRE 803(1)): What makes a hearsay statement admissible under this exception?",
-      a: "A statement describing or explaining an event or condition, made while or immediately after the declarant perceived it—regardless of whether the declarant is available."
+      "id": 1001,
+      "subject": "Evidence",
+      "q": "Excited Utterance (FRE 803(2))",
+      "a": "A statement relating to a startling event or condition, made while the declarant was under the stress of excitement that it caused."
     },
     {
-      id: 1002,
-      subject: "Contracts",
-      q: "Firm Offer Rule (UCC § 2-205): When is an offer irrevocable without consideration?",
-      a: "When a merchant offers to buy or sell goods in a signed writing that gives assurance it will be held open—irrevocable for the time stated (or a reasonable time), capped at 3 months."
-    },
-    {
-      id: 1003,
-      subject: "Torts",
-      q: "Res Ipsa Loquitur: What two elements allow a jury to infer negligence without direct proof of breach?",
-      a: "1) The accident is of a type that does not normally occur without negligence; AND 2) The instrumentality causing the injury was under the defendant's exclusive control."
+      "id": 1002,
+      "subject": "Torts",
+      "q": "Assault Elements",
+      "a": "1) An act by defendant creating a reasonable apprehension in plaintiff of immediate harmful or offensive contact; 2) Intent; and 3) Causation."
     }
   ],
-
-  quizzes: [
+  "quizzes": [
     {
-      id: 2001,
-      subject: "Evidence",
-      q: "At a civil fraud trial, the plaintiff calls a witness to testify that the defendant's neighbor has a reputation in the community for dishonesty. Is this testimony admissible to show the defendant committed fraud?",
-      options: [
-        "Yes, because reputation evidence is always admissible in fraud cases.",
-        "No, because character evidence is generally inadmissible in civil cases to prove conduct in conformity.",
-        "Yes, if the defendant testifies first.",
-        "No, unless the witness gives specific instances of dishonesty."
+      "id": 1003,
+      "subject": "Contracts",
+      "q": "Under the UCC, an offer by a merchant to buy or sell goods in a signed writing giving assurance it will be held open is irrevocable for how long if no time is stated?",
+      "options": [
+        "10 days",
+        "30 days",
+        "A reasonable time not to exceed 3 months",
+        "6 months"
       ],
-      correct: 1,
-      exp: "Under FRE 404(a), character evidence is inadmissible to prove that on a particular occasion a person acted in accordance with that trait in a civil case (unless character is an essential element of a claim/defense, such as defamation or negligent entrustment).",
-      trap: "Choice C confuses substantive character evidence with impeachment of a testifying witness's character for truthfulness under FRE 608."
+      "correct": 2,
+      "exp": "Under UCC \u00a7 2-205 (Firm Offer Rule), if no time period is stated, the offer is irrevocable for a reasonable time, never exceeding 3 months.",
+      "trap": "Choice D (6 months) doubles the statutory 3-month cap."
     }
   ],
-
-  mee: [
+  "mee": [
     {
-      subject: "Real Property",
-      prompt: "Seller signed a valid written contract to sell Greenacre to Buyer for $200,000, closing in 30 days. Ten days before closing, a lightning strike burned down the house on Greenacre without fault by either party. Buyer demands to cancel the contract and recover his $20,000 deposit. Who bears the risk of loss under the majority rule?",
-      issues: [
-        "Equitable Conversion: Once a valid land sale contract is signed, equitable title passes to Buyer while Seller holds legal title as security.",
-        "Risk of Loss (Majority Rule): Under equitable conversion, Buyer bears the risk of casualty loss between contract signing and closing.",
-        "Result: Buyer must still pay the $200,000 purchase price (though Seller must credit any insurance proceeds received)."
+      "subject": "Criminal Law",
+      "prompt": "Police enter Suspect's fenced backyard without a warrant, peek through a closed bedroom window blind, and see illegal firearms. Suspect moves to suppress. Analyze.",
+      "issues": [
+        "Fourth Amendment Search: Peeking through closed blinds inside the curtilage violates a reasonable expectation of privacy.",
+        "Warrant Requirement: No exigent circumstances or plain view exception applies because police were not lawfully positioned.",
+        "Exclusionary Rule: Firearms must be suppressed as fruit of an unlawful search."
       ]
     }
-  ],
-
-  mpt: []
+  ]
 });
