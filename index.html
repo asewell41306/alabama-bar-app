@@ -162,6 +162,8 @@
       <option value="Real Property">Real Property (MBE/MEE)</option>
       <option value="Torts">Torts (MBE/MEE)</option>
       <option value="Business Associations">Business Associations (MEE)</option>
+      <option value="State Law">State-Specific Law & Distinctions</option>
+
     </select>
     <div class="redemption-toggle" id="redemption-btn" onclick="toggleRedemption()">
       <span>🎯 Missed-Item Redemption Mode</span>
@@ -453,12 +455,37 @@
     return states[appState.stateCode] || { name: "Alabama", type: "UBE", pass: 260, mpre: 75, note: "Requires 260 UBE + Online Alabama Law Course." };
   }
 
-  function onStateChange() {
+    function onStateChange() {
     appState.stateCode = document.getElementById("state-select").value;
+    cardIdx = 0;
+    quizIdx = 0;
+    meeIdx = 0;
     persist();
     renderStateRoadmap();
+    renderCard();
+    if (quizMode === "practice") renderQuiz();
+    renderMee();
     calcScore();
   }
+
+  function matchesActiveState(item) {
+    return !item.state || item.state === "ALL" || item.state === appState.stateCode;
+  }
+
+  function getFilteredCards() {
+    let list = getAllCards().filter(matchesActiveState);
+    if (selectedSubject !== "ALL") list = list.filter(c => c.subject === selectedSubject);
+    if (redemptionOnly) list = list.filter(c => (appState.cardLevels[c.id] || 0) === 1);
+    return list.sort((a, b) => (appState.cardLevels[a.id] || 0) - (appState.cardLevels[b.id] || 0));
+  }
+
+  function getFilteredQuizzes() {
+    let list = [...(window.BAR_QUIZZES || []), ...(appState.customQuizzes || [])].filter(matchesActiveState);
+    if (selectedSubject !== "ALL") list = list.filter(q => q.subject === selectedSubject);
+    if (redemptionOnly) list = list.filter(q => (appState.missedQuizIds || []).includes(q.id));
+    return list;
+  }
+
 
   function setTheme(themeName) {
     appState.theme = themeName;
